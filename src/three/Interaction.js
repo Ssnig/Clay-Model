@@ -339,6 +339,8 @@ export class InteractionController {
    * @param {MouseEvent} event - Mouse event
    */
   onMouseDown(event) {
+    // Inside onMouseDown, before you start dragging:
+    this.dragPlane.lookAt(this.camera.position);
     const activeHandle = this.getActiveHandle();
     if (!activeHandle || !this.isHandleVisible) return;
     
