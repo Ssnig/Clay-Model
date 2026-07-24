@@ -263,138 +263,172 @@ export class InteractionController {
    * Handle mouse move events for hover detection and dragging
    * @param {MouseEvent} event - Mouse event
    */
+  // onMouseMove(event) {
+  //   if (!this.targetObject || !this.topHandle || !this.bottomHandle) return;
+    
+  //   // Calculate mouse position in normalized device coordinates
+  //   const rect = this.canvas.getBoundingClientRect();
+  //   this.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  //   this.mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    
+  //   // Update raycaster
+  //   this.raycaster.setFromCamera(this.mouse, this.camera);
+    
+  //   const activeHandle = this.getActiveHandle();
+    
+  //   // Handle dragging
+  //   if (this.isDragging && this.dragPlane && activeHandle) {
+  //     // Raycast to drag plane to get world position
+  //     const planeIntersects = this.raycaster.intersectObject(this.dragPlane);
+      
+  //     if (planeIntersects.length > 0) {
+  //       // Get the intersection point
+  //       const intersectionPoint = planeIntersects[0].point;
+        
+  //       // Apply offset to maintain handle position relative to click point
+  //       const newPosition = intersectionPoint.clone().add(this.dragOffset);
+        
+  //       // Constrain to Y-axis only (ignore X and Z)
+  //       newPosition.x = activeHandle.position.x;
+  //       newPosition.z = activeHandle.position.z;
+        
+  //       // Update clay geometry based on new handle position
+  //       this.updateClayGeometry(newPosition);
+  //     }
+      
+  //     // Change cursor during drag
+  //     this.canvas.style.cursor = 'grabbing';
+  //     return;
+  //   }
+    
+  //   // Check for intersection with target object (clay)
+  //   const clayIntersects = this.raycaster.intersectObject(this.targetObject);
+    
+  //   // Check for intersection with active handle
+  //   const handleIntersects = this.raycaster.intersectObject(activeHandle);
+    
+  //   // Handle hover state for clay (show/hide handle)
+  //   if (clayIntersects.length > 0 && !this.isDragging) {
+  //     this.showHandle();
+  //   } else if (handleIntersects.length === 0 && !this.isDragging) {
+  //     this.hideHandle();
+  //   }
+    
+  //   // Handle hover state for transform handle (color change + cursor)
+  //   if (this.isHandleVisible && handleIntersects.length > 0) {
+  //     if (!this.isHandleHovered) {
+  //       this.isHandleHovered = true;
+  //       this.canvas.style.cursor = 'pointer';
+  //       if (!this.isHandleSelected) {
+  //         this.setHandleColor(this.handleHoverColor);
+  //       }
+  //     }
+  //   } else {
+  //     if (this.isHandleHovered) {
+  //       this.isHandleHovered = false;
+  //       this.canvas.style.cursor = 'default';
+  //       if (!this.isHandleSelected) {
+  //         this.setHandleColor(this.handleNormalColor);
+  //       }
+  //     }
+  //   }
+  // }
   onMouseMove(event) {
-    if (!this.targetObject || !this.topHandle || !this.bottomHandle) return;
-    
-    // Calculate mouse position in normalized device coordinates
-    const rect = this.canvas.getBoundingClientRect();
-    this.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    this.mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-    
-    // Update raycaster
-    this.raycaster.setFromCamera(this.mouse, this.camera);
-    
-    const activeHandle = this.getActiveHandle();
-    
-    // Handle dragging
-    if (this.isDragging && this.dragPlane && activeHandle) {
-      // Raycast to drag plane to get world position
-      const planeIntersects = this.raycaster.intersectObject(this.dragPlane);
-      
-      if (planeIntersects.length > 0) {
-        // Get the intersection point
-        const intersectionPoint = planeIntersects[0].point;
-        
-        // Apply offset to maintain handle position relative to click point
-        const newPosition = intersectionPoint.clone().add(this.dragOffset);
-        
-        // Constrain to Y-axis only (ignore X and Z)
-        newPosition.x = activeHandle.position.x;
-        newPosition.z = activeHandle.position.z;
-        
-        // Update clay geometry based on new handle position
-        this.updateClayGeometry(newPosition);
-      }
-      
-      // Change cursor during drag
-      this.canvas.style.cursor = 'grabbing';
-      return;
-    }
-    
-    // Check for intersection with target object (clay)
-    const clayIntersects = this.raycaster.intersectObject(this.targetObject);
-    
-    // Check for intersection with active handle
-    const handleIntersects = this.raycaster.intersectObject(activeHandle);
-    
-    // Handle hover state for clay (show/hide handle)
-    if (clayIntersects.length > 0 && !this.isDragging) {
-      this.showHandle();
-    } else if (handleIntersects.length === 0 && !this.isDragging) {
-      this.hideHandle();
-    }
-    
-    // Handle hover state for transform handle (color change + cursor)
-    if (this.isHandleVisible && handleIntersects.length > 0) {
-      if (!this.isHandleHovered) {
-        this.isHandleHovered = true;
-        this.canvas.style.cursor = 'pointer';
-        if (!this.isHandleSelected) {
-          this.setHandleColor(this.handleHoverColor);
-        }
-      }
-    } else {
-      if (this.isHandleHovered) {
-        this.isHandleHovered = false;
-        this.canvas.style.cursor = 'default';
-        if (!this.isHandleSelected) {
-          this.setHandleColor(this.handleNormalColor);
-        }
-      }
-    }
+
+    const rect =
+        this.canvas.getBoundingClientRect();
+
+    const x =
+        ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+    const y =
+        -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    this.pointerMove(x, y);
   }
   
   /**
    * Handle mouse down events for handle selection and drag start
    * @param {MouseEvent} event - Mouse event
    */
+  // onMouseDown(event) {
+  //   // Inside onMouseDown, before you start dragging:
+  //   this.dragPlane.lookAt(this.camera.position);
+  //   const activeHandle = this.getActiveHandle();
+  //   if (!activeHandle || !this.isHandleVisible) return;
+    
+  //   // Calculate mouse position in normalized device coordinates
+  //   const rect = this.canvas.getBoundingClientRect();
+  //   this.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  //   this.mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    
+  //   // Update raycaster
+  //   this.raycaster.setFromCamera(this.mouse, this.camera);
+    
+  //   // Check for intersection with active handle
+  //   const handleIntersects = this.raycaster.intersectObject(activeHandle);
+    
+  //   // Select handle if clicked
+  //   if (handleIntersects.length > 0) {
+  //     this.isDragging = true;
+  //     this.selectHandle();
+      
+  //     // Calculate drag offset
+  //     if (this.dragPlane) {
+  //       // Update drag plane position to match handle
+  //       this.dragPlane.position.y = activeHandle.position.y;
+        
+  //       // Raycast to drag plane to get intersection point
+  //       const planeIntersects = this.raycaster.intersectObject(this.dragPlane);
+        
+  //       if (planeIntersects.length > 0) {
+  //         // Calculate offset between intersection point and handle position
+  //         const intersectionPoint = planeIntersects[0].point;
+  //         this.dragOffset.subVectors(activeHandle.position, intersectionPoint);
+  //       }
+  //     }
+      
+  //     // Disable OrbitControls while dragging
+  //     if (this.controls) {
+  //       this.controls.enabled = false;
+  //     }
+  //   }
+  // }
   onMouseDown(event) {
-    // Inside onMouseDown, before you start dragging:
-    this.dragPlane.lookAt(this.camera.position);
-    const activeHandle = this.getActiveHandle();
-    if (!activeHandle || !this.isHandleVisible) return;
-    
-    // Calculate mouse position in normalized device coordinates
-    const rect = this.canvas.getBoundingClientRect();
-    this.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    this.mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-    
-    // Update raycaster
-    this.raycaster.setFromCamera(this.mouse, this.camera);
-    
-    // Check for intersection with active handle
-    const handleIntersects = this.raycaster.intersectObject(activeHandle);
-    
-    // Select handle if clicked
-    if (handleIntersects.length > 0) {
-      this.isDragging = true;
-      this.selectHandle();
-      
-      // Calculate drag offset
-      if (this.dragPlane) {
-        // Update drag plane position to match handle
-        this.dragPlane.position.y = activeHandle.position.y;
-        
-        // Raycast to drag plane to get intersection point
-        const planeIntersects = this.raycaster.intersectObject(this.dragPlane);
-        
-        if (planeIntersects.length > 0) {
-          // Calculate offset between intersection point and handle position
-          const intersectionPoint = planeIntersects[0].point;
-          this.dragOffset.subVectors(activeHandle.position, intersectionPoint);
-        }
-      }
-      
-      // Disable OrbitControls while dragging
-      if (this.controls) {
-        this.controls.enabled = false;
-      }
-    }
+
+    const rect =
+        this.canvas.getBoundingClientRect();
+
+    this.mouse.x =
+        ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+    this.mouse.y =
+        -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    this.raycaster.setFromCamera(
+        this.mouse,
+        this.camera
+    );
+
+    this.pointerDown();
   }
   
   /**
    * Handle mouse up events for handle deselection
    */
+  // onMouseUp() {
+  //   if (this.isDragging) {
+  //     this.isDragging = false;
+  //     this.deselectHandle();
+  //     this.canvas.style.cursor = 'default';
+  //     // Re-enable OrbitControls
+  //     if (this.controls) {
+  //       this.controls.enabled = true;
+  //     }
+  //   }
+  // }
   onMouseUp() {
-    if (this.isDragging) {
-      this.isDragging = false;
-      this.deselectHandle();
-      this.canvas.style.cursor = 'default';
-      // Re-enable OrbitControls
-      if (this.controls) {
-        this.controls.enabled = true;
-      }
-    }
+    this.pointerUp();
   }
   
   /**
@@ -458,5 +492,122 @@ export class InteractionController {
     }
     
     this.targetObject = null;
+  }
+
+  pointerMove(x, y) {
+    if (!this.targetObject || !this.topHandle || !this.bottomHandle) return;
+
+    this.mouse.set(x, y);
+    this.raycaster.setFromCamera(this.mouse, this.camera);
+
+    const activeHandle = this.getActiveHandle();
+
+    // ---------- Drag ----------
+    if (this.isDragging && this.dragPlane && activeHandle) {
+        const planeIntersects = this.raycaster.intersectObject(this.dragPlane);
+
+        if (planeIntersects.length > 0) {
+            const intersectionPoint = planeIntersects[0].point;
+
+            const newPosition = intersectionPoint.clone().add(this.dragOffset);
+
+            newPosition.x = activeHandle.position.x;
+            newPosition.z = activeHandle.position.z;
+
+            this.updateClayGeometry(newPosition);
+        }
+
+        this.canvas.style.cursor = "grabbing";
+        return;
+    }
+
+    // ---------- Hover ----------
+    const clayIntersects =
+        this.raycaster.intersectObject(this.targetObject);
+
+    const handleIntersects =
+        this.raycaster.intersectObject(activeHandle);
+
+    if (clayIntersects.length > 0 && !this.isDragging)
+        this.showHandle();
+    else if (handleIntersects.length === 0 && !this.isDragging)
+        this.hideHandle();
+
+    if (this.isHandleVisible && handleIntersects.length > 0) {
+
+        if (!this.isHandleHovered) {
+            this.isHandleHovered = true;
+            this.canvas.style.cursor = "pointer";
+
+            if (!this.isHandleSelected)
+                this.setHandleColor(this.handleHoverColor);
+        }
+
+    } else {
+
+        if (this.isHandleHovered) {
+            this.isHandleHovered = false;
+            this.canvas.style.cursor = "default";
+
+            if (!this.isHandleSelected)
+                this.setHandleColor(this.handleNormalColor);
+        }
+
+    }
+  }
+
+  pointerDown() {
+    this.dragPlane.lookAt(this.camera.position);
+
+    const activeHandle = this.getActiveHandle();
+
+    if (!activeHandle || !this.isHandleVisible)
+        return;
+
+    const handleIntersects =
+        this.raycaster.intersectObject(activeHandle);
+
+    if (handleIntersects.length === 0)
+        return;
+
+    this.isDragging = true;
+    this.selectHandle();
+
+    if (this.dragPlane) {
+
+        this.dragPlane.position.y =
+            activeHandle.position.y;
+
+        const planeIntersects =
+            this.raycaster.intersectObject(this.dragPlane);
+
+        if (planeIntersects.length > 0) {
+
+            const p = planeIntersects[0].point;
+
+            this.dragOffset.subVectors(
+                activeHandle.position,
+                p
+            );
+        }
+    }
+
+    if (this.controls)
+        this.controls.enabled = false;
+  }
+
+  pointerUp() {
+
+    if (!this.isDragging)
+        return;
+
+    this.isDragging = false;
+
+    this.deselectHandle();
+
+    this.canvas.style.cursor = "default";
+
+    if (this.controls)
+        this.controls.enabled = true;
   }
 }
